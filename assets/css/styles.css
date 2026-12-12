@@ -136,6 +136,31 @@ ul.list small{display:block;color:var(--muted)}
 
 footer{text-align:center;font-size:13px;color:var(--muted)}
 
+#galeria{
+    position:relative;overflow:hidden;isolation:isolate;
+  /* alto mínimo para que cada foto tenga formato vertical */
+  min-height:min(150vw,780px);
+  display:flex;flex-direction:column;justify-content:center;
+  --star:#FFFFFF; --silver:#FFFFFF; --muted:#FFFFFF; --glow:#E8DCA8; --line:rgba(255,255,255,.5);
+  text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.55);
+}
+
+.fondo-fotos{
+  position:absolute;inset:0;z-index:-1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) minmax(0,1fr);
+}
+.fondo-fotos img{
+  width:100%;height:100%;min-height:0;display:block;
+  object-fit:cover;object-position:center;
+}
+/* sin velo blanco: solo un oscurecido muy leve para que el texto se lea */
+.fondo-fotos::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(4,5,28,.18),rgba(4,5,28,.3));
+}
+
 @media (max-width:420px){
   .tips li{grid-template-columns:1fr;gap:2px}
   .panel{padding-inline:20px}
